@@ -1,0 +1,875 @@
+/* ==========================================================================
+   TABLE OF CONTENTS
+   1. Fonts and CSS variables
+   2. Reset and global styles
+   3. Typography
+   4. Reusable components (buttons, icon links, tags, section headings)
+   5. Header and navigation
+   6. Hero section
+   7. Work section (project cards)
+   8. About section
+   9. Contact section
+   10. Footer
+   11. Responsive media queries
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. FONTS AND CSS VARIABLES
+   Change colours, fonts, sizes and spacing here and the whole site updates.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Molle";
+  src: url("../assets/fonts/Molle.woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../assets/fonts/Montserrat.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("../assets/fonts/Nunito.woff2");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Questrial";
+  src: url("../assets/fonts/Questrial.woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/IBMPlexMono-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../assets/fonts/IBMPlexMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* The headings in the mockup use "The Seasons" (a paid font, so it is not included).
+   To use it: put the font files in assets/fonts/ and uncomment this block.
+@font-face {
+  font-family: "The Seasons";
+  src: url("../assets/fonts/TheSeasons-Regular.woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "The Seasons";
+  src: url("../assets/fonts/TheSeasons-Bold.woff2");
+  font-weight: 700;
+}
+*/
+
+:root {
+  /* Colours */
+  --color-primary: #2f4156;
+  --color-secondary: #c8d9e6;
+  --color-button-hover: #c8d9e6;
+  --color-background: #ffffff;
+  --color-background-soft: #f5efe8;
+  --color-text: #222222;
+  --color-text-dark: #0a142f;
+  --color-text-on-dark: #ffffff;
+  --color-placeholder: rgba(0, 0, 0, 0.6);
+
+  /* Font families */
+  --font-display: "The Seasons", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-ui: "Nunito", system-ui, sans-serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+  --font-about: "Questrial", system-ui, sans-serif;
+  --font-logo: "Molle", cursive;
+  --font-hero: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Font sizes */
+  --size-hero: clamp(0.75rem, 5.2vw, 3rem); /* scales so each of the two lines always fits */
+  --size-section-title: clamp(2.5rem, 7vw, 6rem);
+  --size-project-title: clamp(1.75rem, 3vw, 2.5rem);
+  --size-large: 1.25rem;
+  --size-body: 1rem;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.25rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --page-padding: clamp(1rem, 3.5vw, 3.125rem);
+
+  /* Shape and layout */
+  --radius-small: 10px;
+  --radius-card: 20px;
+  --radius-pill: 50px;
+  --max-width: 1440px;
+  --header-height: 6.5rem;
+}
+
+
+/* ==========================================================================
+   2. RESET AND GLOBAL STYLES
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.5;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Visible keyboard focus for every interactive element */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Lets keyboard users jump past the navigation */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  background: var(--color-primary);
+  color: var(--color-text-on-dark);
+  z-index: 20;
+}
+
+.skip-link:focus {
+  top: var(--space-xs);
+}
+
+/* Keeps anchor targets from hiding under the header */
+section {
+  scroll-margin-top: var(--header-height);
+}
+
+/* Respect the visitor's reduced-motion setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+/* ==========================================================================
+   3. TYPOGRAPHY
+   ========================================================================== */
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+
+/* ==========================================================================
+   4. REUSABLE COMPONENTS
+   ========================================================================== */
+
+/* Pill-shaped button (Contact Me, Submit) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 172px;
+  min-height: 50px;
+  padding: 0 var(--space-lg);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-text-on-dark);
+  font-family: var(--font-ui);
+  font-size: var(--size-large);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.button:hover {
+  background: var(--color-button-hover);
+  color: var(--color-primary);
+}
+
+/* Social icon links */
+.icon-link {
+  display: inline-flex;
+  transition: opacity 0.2s;
+}
+
+.icon-link:hover {
+  opacity: 0.7;
+}
+
+/* Small outlined labels on project cards */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.project-tag {
+  padding: 0.5rem 1.3rem;
+  border: 1px solid #000;
+  border-radius: var(--radius-small);
+  color: #000;
+  font-family: var(--font-ui);
+  font-size: var(--size-large);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Section title with a faint line next to it (WORK, ABOUT ME) */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 4.4vw, 4rem);
+}
+
+.section-heading__title {
+  font-size: var(--size-section-title);
+}
+
+.section-heading__line {
+  flex: 1;
+  height: 10px;
+  background: var(--color-secondary);
+  opacity: 0.3;
+}
+
+/* Shared page width and side padding */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--page-padding);
+}
+
+
+/* ==========================================================================
+   5. HEADER AND NAVIGATION
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-background);
+}
+
+/* Three columns: logo (left), navigation (centre), actions (right).
+   The outer columns are equal width (1fr), so the links sit in the true centre. */
+.site-header__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-lg);
+  max-width: var(--max-width);
+  min-height: var(--header-height);
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+
+.site-logo {
+  justify-self: start; /* keeps the logo on the far left of its column */
+  color: var(--color-primary);
+  font-family: var(--font-logo);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+/* On desktop the wrapper disappears so its two children (nav and actions)
+   become the 2nd and 3rd columns of the header grid. */
+.site-menu {
+  display: contents;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px 30px;
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-block;
+  color: var(--color-primary);
+  font-family: var(--font-ui);
+  font-size: var(--size-large);
+  font-weight: 700;
+  transition: transform 0.2s;
+}
+
+/* Hover: the link grows slightly and { } appear on each side.
+   The braces are absolutely positioned, so they take up no space and
+   nothing else in the header moves. */
+.site-nav__link::before,
+.site-nav__link::after {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.site-nav__link::before {
+  content: "{";
+  right: 100%;
+  padding-right: 0.2em;
+}
+
+.site-nav__link::after {
+  content: "}";
+  left: 100%;
+  padding-left: 0.2em;
+}
+
+.site-nav__link:hover,
+.site-nav__link:focus-visible {
+  transform: scale(1.12);
+}
+
+.site-nav__link:hover::before,
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::before,
+.site-nav__link:focus-visible::after {
+  opacity: 1;
+}
+
+.site-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* Hidden on desktop; shown in the mobile media query */
+.menu-toggle {
+  display: none;
+}
+
+
+/* ==========================================================================
+   6. HERO SECTION
+   ========================================================================== */
+/* ========================================
+   HERO SECTION
+
+   Background image credit: https://unsplash.com/@jrkorpa
+   Photographer: Jr Korpa
+   Source: Unsplash
+   License: Unsplash License
+======================================== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: clamp(22rem, 56vw, 50.6rem);
+  padding: var(--space-lg) clamp(1rem, 5.5vw, 5rem);
+  background: var(--color-text-dark) url("../private-assets/hero-images/jr-korpa-unsplash.jpg") center / cover no-repeat;
+}
+
+.hero__title {
+  color: var(--color-background-soft);
+  white-space: nowrap; /* with the <br> in index.html this keeps the quote on exactly two lines */
+  font-family: var(--font-hero);
+  font-size: var(--size-hero);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/* Fade-in that plays every time the page loads or reloads */
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.hero__title {
+  animation: hero-fade-in 2.5s ease-out;
+}
+
+.hero__bold,
+.hero__highlight {
+  font-weight: 700;
+}
+
+.hero__title .hero__highlight {
+  color: var(--color-secondary);
+}
+
+
+/* ==========================================================================
+   7. WORK SECTION (PROJECT CARDS)
+   ========================================================================== */
+
+.work {
+  padding-top: var(--space-xl);
+}
+
+/* Two columns on desktop; new projects flow into the grid automatically */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+/* Each card spans 4 rows (image, title, description, tags) and shares those rows with
+   the card next to it (subgrid). That keeps titles, descriptions and tags lined up
+   across a row, even when one title or description wraps onto extra lines. */
+.project-card {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  padding-bottom: var(--space-xl); /* space between rows of cards */
+}
+
+.project-image-container {
+  position: relative;
+  aspect-ratio: 650 / 400;
+  border: 1px solid #000;
+  border-radius: var(--radius-small);
+  margin-bottom: var(--space-md);
+  background: var(--color-text-dark);
+  overflow: hidden;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills the box without stretching the image */
+}
+
+/* Dark, semi-transparent layer that fades in over the image */
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  overflow-y: auto; /* scrolls instead of clipping if the text is too tall */
+  background: rgba(10, 20, 47, 0.88);
+  color: var(--color-background-soft);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.project-overlay-label {
+  margin-bottom: 0.15rem;
+  color: var(--color-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project-technologies ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.project-technologies li {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-pill);
+}
+
+.project-features ul {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.project-button {
+  margin-top: auto;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid var(--color-secondary);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-background-soft);
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: not-allowed; /* remove this line when the button becomes a real link */
+}
+
+.project-button-status {
+  margin-left: 0.4rem;
+  color: var(--color-secondary);
+  font-weight: 400;
+}
+
+/* Reveal the overlay: mouse hover (only on devices that have hover),
+   keyboard focus, or a tap on touch screens (script.js adds .is-open) */
+@media (hover: hover) {
+  .project-image-container:hover .project-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.project-image-container:focus-visible .project-overlay,
+.project-image-container.is-open .project-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Text under the image: always visible.
+   This wrapper adds no box of its own, so its three children
+   (title, description, tags) become rows of the card grid. */
+.project-details {
+  display: contents;
+}
+
+.project-title-container,
+.project-description-container {
+  margin-bottom: 1rem;
+}
+
+.project-tags-container {
+  align-self: start;
+}
+
+.project-title {
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--size-project-title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.project-description {
+  max-width: 30.75rem;
+}
+
+
+/* ==========================================================================
+   8. ABOUT SECTION
+   ========================================================================== */
+
+.about {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+.about__content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.about__photo {
+  justify-self: center;
+  width: min(100%, 31.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d9d9d9;
+  overflow: hidden;
+}
+
+.about__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2em;
+  max-width: 39.3rem;
+  color: var(--color-primary);
+  font-family: var(--font-about);
+  font-size: var(--size-large);
+  line-height: 1.2;
+}
+
+
+/* ==========================================================================
+   9. CONTACT SECTION
+   ========================================================================== */
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 31.6rem);
+  align-items: start;
+  gap: var(--space-lg) clamp(2rem, 11vw, 9.75rem);
+  width: min(100% - 2 * var(--page-padding), 81.6rem);
+  margin: var(--space-lg) auto;
+  padding: clamp(1.5rem, 3.5vw, 3.125rem) clamp(1.5rem, 5.5vw, 4.9rem);
+  border-radius: var(--radius-card);
+  background: var(--color-background-soft);
+}
+
+.contact__title {
+  font-size: var(--size-section-title);
+  font-weight: 400;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Each field: a label that sits above a line-only input */
+.contact-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.contact-form label {
+  color: var(--color-placeholder);
+  font-family: var(--font-ui);
+  font-size: var(--size-large);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.25rem 0;
+  border: 0;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.7);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: var(--size-large);
+  resize: vertical;
+}
+
+.contact-form__submit {
+  align-self: flex-start;
+  min-height: 56px;
+  margin-top: var(--space-xs);
+}
+
+
+/* ==========================================================================
+   10. FOOTER
+   ========================================================================== */
+
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-top: var(--space-lg);
+  border-top: 3px solid var(--color-background-soft);
+  overflow: hidden;
+}
+
+.footer-nav {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.footer-nav__link {
+  color: var(--color-text-dark);
+  font-family: var(--font-ui);
+  font-size: var(--size-large);
+  font-weight: 700;
+  opacity: 0.65;
+}
+
+.footer-nav__link:hover {
+  opacity: 1;
+}
+
+.footer-social {
+  display: flex;
+  gap: 3rem;
+}
+
+.footer-copyright {
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-weight: 500;
+}
+
+/* Large signature at the bottom; the lower part is cropped on purpose, as in the mockup */
+.footer-wordmark {
+  width: min(100%, 77rem);
+  aspect-ratio: 1234 / 85;
+  margin-top: var(--space-sm);
+  overflow: hidden; /* crops the bottom of the signature */
+}
+
+.footer-wordmark img {
+  width: 100%;
+  max-width: none;
+}
+
+
+/* ==========================================================================
+   11. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+/* Tablets and below: stack the projects, about section and contact card */
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__content,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .about__text {
+    max-width: none;
+  }
+
+  .hero {
+    justify-content: flex-start;
+    align-items: flex-end;
+  }
+}
+
+/* Small phones: a squarer image box gives the overlay text more room */
+@media (max-width: 600px) {
+  .project-image-container {
+    aspect-ratio: 1;
+  }
+}
+
+/* Tablet and mobile: collapse the navigation behind the Menu button */
+@media (max-width: 860px) {
+  :root {
+    --header-height: 4.5rem;
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs);
+  }
+
+  .site-logo {
+    font-size: 1.5rem;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-md);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-primary);
+    font-family: var(--font-ui);
+    font-size: var(--size-body);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .site-menu {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: var(--space-sm);
+  }
+
+  .site-menu.is-open {
+    display: flex;
+  }
+
+  .site-nav {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .site-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .project-tag,
+  .site-nav__link,
+  .footer-nav__link {
+    font-size: var(--size-body);
+  }
+
+  .footer-nav {
+    gap: var(--space-lg);
+  }
+
+  .contact-form__submit {
+    align-self: stretch;
+  }
+}

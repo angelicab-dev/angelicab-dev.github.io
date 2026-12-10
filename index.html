@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- ===== PAGE METADATA ===== -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Angelica Billiones | Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Angelica Billiones, a Computer Science and Digital Experience Design student designing with creativity and building with logic."
+    />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+    <!-- Open Graph (link previews).
+         TODO: replace YOUR-USERNAME and YOUR-REPO with your real GitHub Pages address. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Angelica Billiones | Portfolio" />
+    <meta
+      property="og:description"
+      content="Designing with creativity, building with logic."
+    />
+    <meta property="og:url" content="https://YOUR-USERNAME.github.io/YOUR-REPO/" />
+    <meta
+      property="og:image"
+      content="https://YOUR-USERNAME.github.io/YOUR-REPO/assets/images/hero-background.jpg"
+    />
+
+    <!-- Twitter / X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Angelica Billiones | Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Designing with creativity, building with logic."
+    />
+    <meta
+      name="twitter:image"
+      content="https://YOUR-USERNAME.github.io/YOUR-REPO/assets/images/hero-background.jpg"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- ===== HEADER AND NAVIGATION ===== -->
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-logo" href="#top">Angelica Billiones</a>
+
+        <!-- Menu button: only visible on small screens (see script.js) -->
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span class="menu-toggle__label">Menu</span>
+        </button>
+
+        <div class="site-menu" id="site-menu">
+          <nav class="site-nav" aria-label="Main navigation">
+            <a class="site-nav__link" href="#work">Work</a>
+            <a class="site-nav__link" href="#about">About</a>
+          </nav>
+
+          <div class="site-actions">
+            <a class="button" href="#contact">Contact Me</a>
+            <a class="icon-link" href="https://www.linkedin.com/in/angelica-billiones-087713306/" aria-label="LinkedIn profile" target="_blank">
+              <img src="assets/icons/linkedin.svg" alt="" width="30" height="30" />
+            </a>
+            <a class="icon-link" href="https://github.com/angelicab-dev" aria-label="GitHub profile" target="_blank">
+              <img src="assets/icons/github.svg" alt="" width="30" height="30" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ===== HERO ===== -->
+      <section class="hero" id="top">
+        <h1 class="hero__title">
+          Designing with <span class="hero__highlight">creativity</span>,<br />
+          building with <span class="hero__bold">logic</span>.
+        </h1>
+      </section>
+
+      <!-- ===== WORK ===== -->
+      <section class="section work" id="work">
+        <div class="section-heading">
+          <h2 class="section-heading__title">WORK</h2>
+          <span class="section-heading__line" aria-hidden="true"></span>
+        </div>
+
+        <!--
+          PROJECT LIST
+          Each project is one <article class="project-card"> block.
+          To add a project: copy a whole block, paste it after the last one, and edit the text.
+          The grid arranges new projects automatically.
+        -->
+        <div class="project-grid">
+          <!-- ============ PROJECT 1: BRFSS HEALTH DATA MINING ============
+               Copy from here to the "END PROJECT 1" comment to duplicate this card. -->
+          <article class="project-card">
+            <!-- Cover image + hover overlay (tabindex lets keyboard users reveal the details) -->
+            <div
+              class="project-image-container"
+              tabindex="0"
+              role="group"
+              aria-label="BRFSS Health Data Mining details"
+            >
+              <!-- Cover image: change src and alt -->
+              <img
+                class="project-image"
+                src="assets/images/projects/brfss-health-data-mining.jpg"
+                alt="Abstract dark blue illustration of scatter plots, a histogram and a decision tree"
+                width="1300"
+                height="867"
+              />
+
+              <!-- Hover overlay: edit the text in each block below -->
+              <div class="project-overlay">
+                <div class="project-overview">
+                  <p class="project-overlay-label">Overview</p>
+                  <p>Explores health factors associated with diabetes in adults with a normal BMI, a population often overlooked in diabetes risk discussions.</p>
+                </div>
+                <div class="project-technologies">
+                  <p class="project-overlay-label">Technologies</p>
+                  <ul>
+                <li>Python</li>
+                <li>pandas</li>
+                <li>scikit-learn</li>
+                <li>Matplotlib</li>
+                  </ul>
+                </div>
+                <div class="project-features">
+                  <p class="project-overlay-label">Key Features</p>
+                  <ul>
+                <li>Large-scale health survey data preprocessing</li>
+                <li>Comparative analysis across demographic groups</li>
+                <li>Classification using machine learning models</li>
+                  </ul>
+                </div>
+                <div class="project-outcome">
+                  <p class="project-overlay-label">Outcome</p>
+                  <p>Identified patterns associated with diabetes beyond BMI, highlighting the importance of general health and other health indicators.</p>
+                </div>
+                <!-- LATER: replace this disabled button with a link to the project page, e.g.
+                     <a class="project-button" href="projects/brfss-health-data-mining.html">View Project</a> -->
+                <button class="project-button" type="button" disabled>
+                  View Project <span class="project-button-status">Coming Soon</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Always-visible information under the image.
+                 Title, description and tags each have their own box so they line up across cards. -->
+            <div class="project-details">
+              <div class="project-title-container">
+                <h3 class="project-title">BRFSS Health Data Mining</h3>
+              </div>
+              <div class="project-description-container">
+                <p class="project-description">
+                  Investigating health factors associated with diabetes among adults with normal BMI through statistical analysis and machine learning.
+                </p>
+              </div>
+              <!-- Category tags: add or remove <li> items -->
+              <div class="project-tags-container">
+                <ul class="project-tags">
+                  <li class="project-tag">Data Analytics</li>
+                  <li class="project-tag">Machine Learning</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <!-- ============ END PROJECT 1 ============ -->
+
+          <!-- ============ PROJECT 2: SYNTHETIC DATA ANALYSIS PIPELINE ============
+               Copy from here to the "END PROJECT 2" comment to duplicate this card. -->
+          <article class="project-card">
+            <!-- Cover image + hover overlay (tabindex lets keyboard users reveal the details) -->
+            <div
+              class="project-image-container"
+              tabindex="0"
+              role="group"
+              aria-label="Synthetic Data Analysis Pipeline details"
+            >
+              <!-- Cover image: change src and alt -->
+              <img
+                class="project-image"
+                src="assets/images/projects/synthetic-data-analysis.jpg"
+                alt="Illustration of scattered data points flowing through processing stages into organized tables"
+                width="1300"
+                height="867"
+              />
+
+              <!-- Hover overlay: edit the text in each block below -->
+              <div class="project-overlay">
+                <div class="project-overview">
+                  <p class="project-overlay-label">Overview</p>
+                  <p>Investigates demographic and socioeconomic patterns within synthetic data and evaluates whether these patterns reflect real-world relationships.</p>
+                </div>
+                <div class="project-technologies">
+                  <p class="project-overlay-label">Technologies</p>
+                  <ul>
+                <li>R</li>
+                <li>dplyr</li>
+                <li>httr2</li>
+                <li>jsonlite</li>
+                <li>ggplot2</li>
+                  </ul>
+                </div>
+                <div class="project-features">
+                  <p class="project-overlay-label">Key Features</p>
+                  <ul>
+                <li>Automated data extraction through a REST API</li>
+                <li>Data preprocessing and standardization</li>
+                <li>Exploratory data analysis and visualization</li>
+                  </ul>
+                </div>
+                <div class="project-outcome">
+                  <p class="project-overlay-label">Outcome</p>
+                  <p>Developed a reusable data pipeline and identified limitations in using synthetic data to represent real-world relationships.</p>
+                </div>
+                <!-- LATER: replace this disabled button with a link to the project page, e.g.
+                     <a class="project-button" href="projects/synthetic-data-analysis.html">View Project</a> -->
+                <button class="project-button" type="button" disabled>
+                  View Project <span class="project-button-status">Coming Soon</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Always-visible information under the image.
+                 Title, description and tags each have their own box so they line up across cards. -->
+            <div class="project-details">
+              <div class="project-title-container">
+                <h3 class="project-title">Synthetic Data Analysis Pipeline</h3>
+              </div>
+              <div class="project-description-container">
+                <p class="project-description">
+                  Developing an automated data pipeline to extract, transform, and analyze synthetic demographic and socioeconomic data.
+                </p>
+              </div>
+              <!-- Category tags: add or remove <li> items -->
+              <div class="project-tags-container">
+                <ul class="project-tags">
+                  <li class="project-tag">Data Analytics</li>
+                  <li class="project-tag">Data Engineering</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <!-- ============ END PROJECT 2 ============ -->
+
+          <!-- ============ PROJECT 3: STUDENT RENTAL PLATFORM ============
+               Copy from here to the "END PROJECT 3" comment to duplicate this card. -->
+          <article class="project-card">
+            <!-- Cover image + hover overlay (tabindex lets keyboard users reveal the details) -->
+            <div
+              class="project-image-container"
+              tabindex="0"
+              role="group"
+              aria-label="Student Rental Platform details"
+            >
+              <!-- Cover image: change src and alt -->
+              <img
+                class="project-image"
+                src="assets/images/projects/student-rental-platform.jpg"
+                alt="Mockup of a rental marketplace on desktop, laptop and phone screens showing a grid of listings"
+                width="1300"
+                height="867"
+              />
+
+              <!-- Hover overlay: edit the text in each block below -->
+              <div class="project-overlay">
+                <div class="project-overview">
+                  <p class="project-overlay-label">Overview</p>
+                  <p>A collaborative web development project designed to make the student rental process more accessible and organized.</p>
+                </div>
+                <div class="project-technologies">
+                  <p class="project-overlay-label">Technologies</p>
+                  <ul>
+                <li>JavaScript</li>
+                <li>React</li>
+                <li>Supabase</li>
+                <li>REST API</li>
+                  </ul>
+                </div>
+                <div class="project-features">
+                  <p class="project-overlay-label">Key Features</p>
+                  <ul>
+                <li>Rental listings and request management</li>
+                <li>User messaging and rental history</li>
+                <li>Front-end and back-end integration</li>
+                  </ul>
+                </div>
+                <div class="project-outcome">
+                  <p class="project-overlay-label">Outcome</p>
+                  <p>Developed a functional rental platform through collaborative software development, integrating user interfaces with back-end services.</p>
+                </div>
+                <!-- LATER: replace this disabled button with a link to the project page, e.g.
+                     <a class="project-button" href="projects/student-rental-platform.html">View Project</a> -->
+                <button class="project-button" type="button" disabled>
+                  View Project <span class="project-button-status">Coming Soon</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Always-visible information under the image.
+                 Title, description and tags each have their own box so they line up across cards. -->
+            <div class="project-details">
+              <div class="project-title-container">
+                <h3 class="project-title">Student Rental Platform</h3>
+              </div>
+              <div class="project-description-container">
+                <p class="project-description">
+                  A web application designed to simplify student rentals through a centralized platform for listings, rental requests, and communication.
+                </p>
+              </div>
+              <!-- Category tags: add or remove <li> items -->
+              <div class="project-tags-container">
+                <ul class="project-tags">
+                  <li class="project-tag">Web Development</li>
+                  <li class="project-tag">Full-Stack Development</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <!-- ============ END PROJECT 3 ============ -->
+
+          <!-- ============ PROJECT 4: MACEWAN REFRESH WEBSITE ============
+               Copy from here to the "END PROJECT 4" comment to duplicate this card. -->
+          <article class="project-card">
+            <!-- Cover image + hover overlay (tabindex lets keyboard users reveal the details) -->
+            <div
+              class="project-image-container"
+              tabindex="0"
+              role="group"
+              aria-label="MacEwan Refresh Website details"
+            >
+              <!-- Cover image: change src and alt -->
+              <img
+                class="project-image"
+                src="assets/images/projects/macewan-refresh-website.jpg"
+                alt="Design system board with typography, colour swatches, buttons and website layouts for desktop and mobile"
+                width="1300"
+                height="867"
+              />
+
+              <!-- Hover overlay: edit the text in each block below -->
+              <div class="project-overlay">
+                <div class="project-overview">
+                  <p class="project-overlay-label">Overview</p>
+                  <p>A website redesign project combining user interface design principles with front-end development to create a more cohesive web experience.</p>
+                </div>
+                <div class="project-technologies">
+                  <p class="project-overlay-label">Technologies</p>
+                  <ul>
+                <li>Figma</li>
+                <li>HTML5</li>
+                <li>CSS3</li>
+                  </ul>
+                </div>
+                <div class="project-features">
+                  <p class="project-overlay-label">Key Features</p>
+                  <ul>
+                <li>Interface design and prototyping</li>
+                <li>Responsive web layouts</li>
+                <li>Semantic HTML and reusable CSS styling</li>
+                  </ul>
+                </div>
+                <div class="project-outcome">
+                  <p class="project-overlay-label">Outcome</p>
+                  <p>Translated a redesigned interface into a responsive website, applying usability and front-end development principles.</p>
+                </div>
+                <!-- LATER: replace this disabled button with a link to the project page, e.g.
+                     <a class="project-button" href="projects/macewan-refresh-website.html">View Project</a> -->
+                <button class="project-button" type="button" disabled>
+                  View Project <span class="project-button-status">Coming Soon</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Always-visible information under the image.
+                 Title, description and tags each have their own box so they line up across cards. -->
+            <div class="project-details">
+              <div class="project-title-container">
+                <h3 class="project-title">MacEwan Refresh Website</h3>
+              </div>
+              <div class="project-description-container">
+                <p class="project-description">
+                  A website redesign project focused on improving visual presentation, usability, and responsive layouts.
+                </p>
+              </div>
+              <!-- Category tags: add or remove <li> items -->
+              <div class="project-tags-container">
+                <ul class="project-tags">
+                  <li class="project-tag">Web Development</li>
+                  <li class="project-tag">UI/UX Design</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+          <!-- ============ END PROJECT 4 ============ -->
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ME ===== -->
+      <section class="section about" id="about">
+        <div class="section-heading section-heading--reverse">
+          <span class="section-heading__line" aria-hidden="true"></span>
+          <h2 class="section-heading__title">ABOUT ME</h2>
+        </div>
+
+        <div class="about__content">
+          <figure class="about__photo">
+            <img src="private-assets/profile.jpg" alt="Portrait of Angelica Billiones smiling, wearing a black top" />
+          </figure>
+          <div class="about__text">
+            <p>
+              Hello, I’m Angelica! I am a student at Grant MacEwan University studying
+              Computer Science and Digital Experience Design.
+            </p>
+            <p>
+              My goal is to design and develop user-friendly and accessible websites and
+              applications that meet the needs of different audiences. I’m also interested
+              in working with data, especially as it continues to grow and become a bigger
+              part of our everyday lives.
+            </p>
+            <p>
+              As the digital world expands and more people rely on online platforms, I
+              believe technology should be accessible and easy to use for everyone. This is
+              why I’m also interested in understanding how people interact with digital
+              platforms and how we can improve their overall experience through design and
+              development.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== CONTACT ===== -->
+      <section class="contact" id="contact">
+        <h2 class="contact__title">Let’s Get In Touch</h2>
+
+        <!-- TODO: replace your-email@example.com with your real email address.
+             Submitting opens the visitor's email app (no server needed). -->
+        <form
+          class="contact-form"
+          action="mailto:your-email@example.com"
+          method="post"
+          enctype="text/plain"
+        >
+          <div class="contact-form__field">
+            <label for="full-name">Full Name</label>
+            <input id="full-name" name="Full Name" type="text" autocomplete="name" required />
+          </div>
+          <div class="contact-form__field">
+            <label for="company-name">Company Name</label>
+            <input id="company-name" name="Company Name" type="text" autocomplete="organization" />
+          </div>
+          <div class="contact-form__field">
+            <label for="email-address">Email Address</label>
+            <input id="email-address" name="Email Address" type="email" autocomplete="email" required />
+          </div>
+          <div class="contact-form__field">
+            <label for="message">Message</label>
+            <textarea id="message" name="Message" rows="2" required></textarea>
+          </div>
+          <button class="button contact-form__submit" type="submit">Submit</button>
+        </form>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a class="footer-nav__link" href="#top">Home</a>
+        <a class="footer-nav__link" href="#work">Work</a>
+        <a class="footer-nav__link" href="#about">About</a>
+      </nav>
+
+      <div class="footer-social">
+        <!-- TODO: same LinkedIn and GitHub URLs as the header -->
+        <a class="icon-link" href="https://www.linkedin.com/in/angelica-billiones-087713306/" aria-label="LinkedIn profile" target="_blank">
+          <img src="assets/icons/linkedin.svg" alt="" width="30" height="30" />
+        </a>
+        <a class="icon-link" href="https://github.com/angelicab-dev" aria-label="GitHub profile" target="_blank">
+          <img src="assets/icons/github.svg" alt="" width="30" height="30" />
+        </a>
+      </div>
+
+      <p class="footer-copyright">© Copyright 2025 Angelica Billiones</p>
+
+      <div class="footer-wordmark">
+        <img src="assets/images/footer-wordmark.svg" alt="Angelica Billiones" />
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+# ==============================
+# PRIVATE ASSETS
+# ==============================
+
+private-assets/
+original-photos/
+
+# ==============================
+# DESIGN SOURCE FILES
+# ==============================
+
+*.psd
+*.ai
+*.fig
+*.sketch
+
+# ==============================
+# ENVIRONMENT AND PRIVATE CONFIG
+# ==============================
+
+.env
+.env.*
+!.env.example
+
+# ==============================
+# OPERATING SYSTEM FILES
+# ==============================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# EDITOR SETTINGS
+# ==============================
+
+.vscode/
+.idea/
+
+# ==============================
+# TEMPORARY FILES
+# ==============================
+
+*.tmp
+*.log
+*.bak
+
+# ==============================
+# FUTURE DEPENDENCIES
+# ==============================
+
+node_modules/
