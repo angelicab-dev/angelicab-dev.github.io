@@ -423,7 +423,7 @@ h2 {
   justify-content: flex-end;
   min-height: clamp(22rem, 56vw, 50.6rem);
   padding: var(--space-lg) clamp(1rem, 5.5vw, 5rem);
-  background: var(--color-text-dark) url("../private-assets/hero-images/jr-korpa-unsplash.jpg") center / cover no-repeat;
+  background: var(--color-text-dark) url("../assets/images/hero-background/jr-korpa-unsplash.jpg") center / cover no-repeat;
 }
 
 .hero__title {
