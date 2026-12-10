@@ -66,3 +66,80 @@ document.addEventListener("keydown", function (event) {
     closeProjectDetails();
   }
 });
+
+// ========================================
+// CONTACT FORM - Web3Forms API Integration
+// ========================================
+
+const contactForm = document.getElementById("contact-form");
+const formStatus = document.getElementById("form-status");
+const submitButton = document.querySelector(".contact-form__submit");
+
+contactForm.addEventListener("submit", async (event) => {
+
+    // Prevent the default form submission
+    event.preventDefault();
+
+    // Collect the user's input
+    const formData = new FormData(contactForm);
+
+    // Display loading feedback
+    formStatus.className = "";
+    formStatus.textContent = "Sending your message...";
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+
+    try {
+
+        // Send an HTTP POST request to Web3Forms
+        const response = await fetch(contactForm.action, {
+            method: "POST",
+            headers: {
+                "Accept": "application/json"
+            },
+            body: formData
+        });
+
+        // Convert the API response into a JavaScript object
+        const result = await response.json();
+
+        // Check if the submission was successful
+        if (response.ok && result.success) {
+
+            formStatus.textContent =
+                "Thank you! Your message has been sent successfully.";
+
+            formStatus.className = "form-status--success";
+
+            // Clear the form
+            contactForm.reset();
+
+        } else {
+
+            formStatus.textContent =
+                "Unable to send your message. Please try again.";
+
+            formStatus.className = "form-status--error";
+
+        }
+
+    } catch (error) {
+
+        // Handle network or connection errors
+        formStatus.textContent =
+            "Something went wrong. Please try again.";
+
+        formStatus.className = "form-status--error";
+
+        console.error("Contact form error:", error);
+
+    } finally {
+
+        // Restore the submit button
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit";
+
+    }
+
+});
